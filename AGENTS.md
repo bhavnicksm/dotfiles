@@ -30,6 +30,21 @@ the private `bnixos` product flake over SSH and layers personal config on top:
 sudo nixos-rebuild switch --flake ~/dotfiles#dotfiles
 ```
 
+### Test in a VM instead of switching the host
+
+`nixosConfigurations.dotfiles-vm` is the same config with
+`bnixos.nixosModules.vm` + `./vm.nix` in place of the Framework hardware
+layer (auto-login, password `dev`, no sops secrets). The host config
+`dotfiles` is untouched by it.
+
+```sh
+nix build .#nixosConfigurations.dotfiles-vm.config.system.build.vm \
+  --override-input bnixos path:../bnixos   # optional: local bnixos edits
+./result/bin/run-bnixos-vm                 # ssh: -p 2222 bhavnick@127.0.0.1
+```
+
+See bnixos `docs/vm.md` for headless/VNC use and limits.
+
 ### Gotcha: the flake source only ships git-tracked files
 
 When a flake lives in a git repo, Nix copies **git-tracked** files to the store
