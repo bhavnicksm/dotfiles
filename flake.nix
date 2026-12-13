@@ -38,5 +38,18 @@
         ./personal.nix
       ];
     };
+
+    # Interactive QEMU/KVM VM target for testing dotfiles + bnixos without
+    # loading onto physical hardware.
+    nixosConfigurations.dotfiles-vm = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        bnixos.nixosModules.default
+        bnixos.nixosModules.vm
+        ./personal.nix
+        ./vm.nix
+      ];
+    };
   };
 }
