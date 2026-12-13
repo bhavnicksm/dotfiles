@@ -33,6 +33,7 @@
         # Device layer
         nixos-hardware.nixosModules.framework-amd-ai-300-series
         ./hardware-configuration.nix
+        ./boot.nix
 
         # Personal overlays: secrets, hostname, home-manager, extras
         ./personal.nix
